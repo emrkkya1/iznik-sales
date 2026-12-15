@@ -65,5 +65,5 @@ jobs:
       - run: npm ci
       - run: npx expo prebuild --platform android --no-install
       - name: Compile updater and run native security tests
-        run: ./gradlew :iznik-app-updater:testDebugUnitTest --console=plain
+        run: ./gradlew :iznik-app-updater:testDebugUnitTest --console=plain --stacktrace --info
         working-directory: android
