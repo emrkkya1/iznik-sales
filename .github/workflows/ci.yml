@@ -44,3 +44,26 @@ jobs:
           version: 2.117.0
       - run: npm ci
       - run: npm run test:integration
+
+  android-updater:
+    name: Android updater tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - name: Compile updater and run native security tests
+        run: ./gradlew :iznik-app-updater:testDebugUnitTest --console=plain --stacktrace --info
+        working-directory: android

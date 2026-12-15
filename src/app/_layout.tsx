@@ -6,6 +6,7 @@ import { NavigationBar } from 'expo-navigation-bar';
 
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { AppUpdateProvider } from '@/components/updates/AppUpdateProvider';
 import { Box } from '@/components/ui/box';
 import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
@@ -88,7 +89,9 @@ export default function RootLayout() {
         <QueryClientProvider client={queryClient}>
           <GluestackUIProvider mode="system">
             <ErrorBoundary>
-              <AppContent />
+              <AppUpdateProvider>
+                <AppContent />
+              </AppUpdateProvider>
             </ErrorBoundary>
           </GluestackUIProvider>
         </QueryClientProvider>
