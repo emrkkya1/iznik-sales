@@ -30,6 +30,8 @@ const lockFile = join(lockDir, 'pid');
 const EXPECTED_API_PORT = '54321';
 const EXPECTED_DB_PORT = '54322';
 const LOCK_STALE_MS = 1000 * 60 * 60;
+// Match the CLI version in CI and deployment; never resolve npm's latest CLI.
+const SUPABASE_CLI = 'supabase@2.117.0';
 
 function log(message) {
   // eslint-disable-next-line no-console
@@ -106,7 +108,7 @@ function isLoopback(host) {
 
 function runSync(label, args, options = {}) {
   log(`${label}: ${args.join(' ')}`);
-  const result = spawnSync('npx', ['supabase', ...args], {
+  const result = spawnSync('npx', ['--yes', SUPABASE_CLI, ...args], {
     cwd: projectRoot,
     stdio: 'inherit',
     ...options,
@@ -126,7 +128,7 @@ function resetDatabase() {
 }
 
 function readStatus() {
-  const result = spawnSync('npx', ['supabase', 'status', '-o', 'json'], {
+  const result = spawnSync('npx', ['--yes', SUPABASE_CLI, 'status', '-o', 'json'], {
     cwd: projectRoot,
     encoding: 'utf8',
   });

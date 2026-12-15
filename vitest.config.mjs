@@ -9,7 +9,7 @@ export default defineConfig({
     environment: 'node',
     globals: true,
     include: [
-      'tests/utils/**/*.{test,spec}.{ts,tsx}',
+      'tests/utils/**/*.{test,spec}.{ts,tsx,mjs}',
       'tests/hooks/**/*.{test,spec}.{ts,tsx}',
       'tests/services/**/*.{test,spec}.{ts,tsx}',
       'tests/store/**/*.{test,spec}.{ts,tsx}',
