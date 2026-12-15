@@ -147,6 +147,18 @@ Yeni özellik veya hata düzeltmesi içeren her APK için `app.json` dosyasında
 
 Sonra değişikliği `main` dalına gönderin. Yeni sürüm için APK otomatik başlar. Aynı sürüm numarasıyla ikinci GitHub Release oluşturulmaz; bu koruma eski APK'nın yanlışlıkla ezilmesini önler.
 
+## Uygulama içinden APK güncelleme
+
+- Android uygulaması açılışta `osmankamilcil/iznik-sales` deposunun en son kararlı GitHub Release sürümünü kontrol eder. GitHub hesabı veya token gerekmez; depo ve APK herkese açık olmalıdır.
+- Yeni sürüm varsa **Evet / Sonra** sorulur. **Evet** APK'yı indirip doğrular ve Android yükleyicisini açar. İlk kullanımda Android'in “Bu kaynaktan izin ver” ayarı istenir; izin ekranından dönüşte kurulum otomatik açılır. Son onay Android'in **Yükle** düğmesidir; sessiz kurulum yapılmaz.
+- **Sonra** uygulamayı engellemez. Hem personel hem yönetici üst çubuğundaki kahverengi **Güncelle** düğmesi soruyu yeniden açar. Aynı sürüm bir uygulama oturumunda tekrar otomatik sorulmaz; öne dönüşte kontroller en az 30 dakika aralıklıdır. İnternet/GitHub hataları günlük işlemleri engellemez.
+- Yalnızca tam `vMAJOR.MINOR.PATCH` etiketli, taslak/ön sürüm olmayan release içindeki `app-release.apk` kabul edilir. GitHub'ın SHA-256 özeti, dosya boyutu, APK paket adı, sürüm kodu, işlemci uyumluluğu ve yüklü uygulamayla aynı imza kontrol edilir. APK yalnızca uygulamanın özel önbelleğine indirilir.
+- Her sürümde `expo.version`, `package.json`/lockfile sürümü ve `android.versionCode` artırılmalıdır. APK, aynı paket adı ve **aynı imza anahtarıyla** oluşturulmalıdır. Bu özellik native modül içerdiğinden `expo prebuild` ve yeni APK gerekir; Expo Go, iOS ve web'de APK güncellemesi sunulmaz.
+- **İlk kurulum:** Bu özelliği içermeyen eski APK'lar güncellemeyi kendileri algılayamaz. Kullanıcıya bu özelliği içeren APK bir kez mevcut yöntemle yükletilmelidir; sonraki sürümler uygulama içinden alınabilir.
+- **İmza güvenliği:** Mevcut yayımlanmış APK, Expo şablonunun herkese açık debug anahtarıyla imzalıdır. Bu uygulama uyumluluğu korur, ancak üretim için özel bir imza anahtarı ve mevcut kurulumları koruyan ayrı bir geçiş planı gereklidir. Anahtarı rastgele değiştirmek mevcut cihazlarda yerinde güncellemeyi bozar; kullanıcıya uygulamayı kaldırması önerilmemelidir.
+
+Native güvenlik testleri: `npx expo prebuild --platform android --no-install`, ardından `android` klasöründe `./gradlew :iznik-app-updater:testDebugUnitTest`. Aynı test CI'da çalışır.
+
 ## E-posta özelliklerini sonradan açma
 
 Bu bölüm ilk APK kurulup uygulama çalıştıktan sonra yapılmalıdır.

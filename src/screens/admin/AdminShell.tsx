@@ -6,6 +6,7 @@ import { Link, usePathname } from 'expo-router';
 import type { Href } from 'expo-router';
 
 import { Box } from '@/components/ui/box';
+import { UpdateHeaderButton } from '@/components/updates/AppUpdateProvider';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { HStack } from '@/components/ui/hstack';
 import { NetworkBanner } from '@/components/ui/network-banner';
@@ -89,6 +90,7 @@ export function AdminShell({ children }: AdminShellProps) {
           </HStack>
 
           <HStack space="md" className="items-center">
+            <UpdateHeaderButton />
             <Text size="xs" className="text-muted-foreground">
               {formatDateForDisplay(getIstanbulToday())}
             </Text>
