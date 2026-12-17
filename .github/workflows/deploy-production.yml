@@ -11,6 +11,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Only the customer repository owns the live Supabase deployment.
+    if: ${{ github.repository == 'osmankamilcil/iznik-sales' }}
     runs-on: ubuntu-latest
     environment: production
     steps:
