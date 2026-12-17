@@ -87,4 +87,11 @@ describe('Android CI bounded retries', () => {
     expect(releaseWorkflow).toContain("- 'scripts/**'");
     expect(releaseWorkflow).toContain("- 'tests/**'");
   });
+
+  it('restricts production deployment to the customer repository', () => {
+    const workflow = readFileSync('.github/workflows/deploy-production.yml', 'utf8');
+    const job = workflow.slice(workflow.indexOf('\n  deploy:'));
+    expect(job).toContain("if: ${{ github.repository == 'osmankamilcil/iznik-sales' }}");
+    expect(job.indexOf('if:')).toBeLessThan(job.indexOf('runs-on:'));
+  });
 });
