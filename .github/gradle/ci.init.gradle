@@ -1,0 +1,24 @@
+// Foojay is published to the Gradle Plugin Portal, not Maven Central.
+// React Native lists Central first; an HTTP 429 there aborts plugin resolution
+// before Gradle can fall back to the portal. Route these groups exclusively.
+gradle.beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        // Declaring an exclusive repository disables Gradle's implicit default.
+        // Keep the normal sources for included-build plugin dependencies too.
+        mavenCentral()
+        google()
+        gradlePluginPortal()
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'IznikFoojayPluginPortal'
+                    url = 'https://plugins.gradle.org/m2'
+                }
+            }
+            filter {
+                includeGroup('org.gradle.toolchains.foojay-resolver-convention')
+                includeGroup('org.gradle.toolchains')
+            }
+        }
+    }
+}
